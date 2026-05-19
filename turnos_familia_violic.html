@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turnos Familia 🐾</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0F0F13;--surface:#17171D;--surface2:#1E1E26;--surface3:#26262F;
+  --border:#2E2E38;--border2:#3A3A46;--text:#F2F0F9;--text2:#9896A8;--text3:#5E5C6E;
+  --accent:#7C6FF7;--accent2:#A89AF7;--accent-glow:rgba(124,111,247,0.18);
+  --jose:#4F8EF7;--jose-bg:rgba(79,142,247,0.12);
+  --ignacia:#F76FA8;--ignacia-bg:rgba(247,111,168,0.12);
+  --rodrigo:#4FD9A0;--rodrigo-bg:rgba(79,217,160,0.12);
+  --tere:#F7C44F;--tere-bg:rgba(247,196,79,0.12);
+  --r:14px;--r-lg:20px;--r-xl:28px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:5rem;}
+header{padding:1.25rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;background:rgba(15,15,19,0.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.h-left{display:flex;align-items:center;gap:12px;}
+.h-paw{width:40px;height:40px;border-radius:var(--r);background:linear-gradient(135deg,var(--accent),#B06FF7);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.h-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
+.h-sub{font-size:11px;color:var(--text3);margin-top:1px;letter-spacing:0.04em;text-transform:uppercase;}
+.h-date{font-size:12px;font-weight:500;color:var(--text2);background:var(--surface2);border:1px solid var(--border);padding:5px 12px;border-radius:20px;white-space:nowrap;}
+main{max-width:680px;margin:0 auto;padding:1.5rem 1rem;}
+.tab-bar{display:flex;gap:3px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:4px;margin-bottom:1.5rem;}
+.tab{flex:1;padding:9px 6px;border-radius:18px;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;transition:all 0.2s;white-space:nowrap;text-align:center;}
+.tab.active{background:var(--accent);color:#fff;}
+.tab:not(.active):hover{color:var(--text2);background:var(--surface2);}
+.section{display:none;animation:fadeUp 0.2s ease;}.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.25rem;margin-bottom:12px;}
+.card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:12px;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.1rem;}
+.stat-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:8px;}
+.stat-date{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 11px;border-radius:20px;}
+.b-jose{background:var(--jose-bg);color:var(--jose);}
+.b-ignacia{background:var(--ignacia-bg);color:var(--ignacia);}
+.b-rodrigo{background:var(--rodrigo-bg);color:var(--rodrigo);}
+.b-tere{background:var(--tere-bg);color:var(--tere);}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.d-jose{background:var(--jose);}.d-ignacia{background:var(--ignacia);}.d-rodrigo{background:var(--rodrigo);}.d-tere{background:var(--tere);}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:8px;}
+.day-cell{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:7px 3px;text-align:center;}
+.day-cell.today{border-color:var(--accent);background:rgba(124,111,247,0.08);}
+.day-cell.today .day-num{color:var(--accent);}
+.day-dow{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);margin-bottom:4px;}
+.day-num{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;}
+.day-pip{width:8px;height:8px;border-radius:50%;display:block;margin:0 auto 3px;}
+.day-nm{font-size:9px;font-weight:600;}
+.c-jose{background:var(--jose);}.c-ignacia{background:var(--ignacia);}.c-rodrigo{background:var(--rodrigo);}.c-tere{background:var(--tere);}
+.t-jose{color:var(--jose);}.t-ignacia{color:var(--ignacia);}.t-rodrigo{color:var(--rodrigo);}.t-tere{color:var(--tere);}
+.legend-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text2);}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);}
+.row:last-child{border-bottom:none;}
+.row-date{font-size:13px;font-weight:500;color:var(--text2);}
+.row-right{display:flex;align-items:center;gap:8px;}
+.chip-hoy{font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;background:rgba(124,111,247,0.2);color:var(--accent2);padding:3px 9px;border-radius:20px;border:1px solid rgba(124,111,247,0.3);}
+.chip-prox{font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;background:rgba(124,111,247,0.1);color:var(--accent2);padding:3px 9px;border-radius:20px;}
+.chip-soon{font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;background:rgba(247,196,79,0.12);color:var(--tere);padding:3px 9px;border-radius:20px;}
+.nav-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem;}
+.nav-btn{padding:8px 16px;border:1px solid var(--border);background:var(--surface2);border-radius:var(--r);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all 0.15s;}
+.nav-btn:hover{background:var(--surface3);color:var(--text);}
+.nav-label{flex:1;text-align:center;font-size:13px;font-weight:500;color:var(--text2);}
+.eq-row{margin-bottom:12px;}.eq-row:last-child{margin-bottom:0;}
+.eq-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.eq-counts{font-size:12px;color:var(--text3);}
+.eq-track{height:4px;background:var(--surface3);border-radius:10px;overflow:hidden;}
+.eq-fill{height:100%;border-radius:10px;}
+.prox-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+.prox-row:last-child{border-bottom:none;}
+.prox-label{font-size:14px;font-weight:500;margin-bottom:3px;}
+.prox-date{font-size:12px;color:var(--text3);}
+.sec-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.02em;margin-bottom:1.25rem;}
+.accent-bar{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent);margin-bottom:1.25rem;opacity:0.5;}
+@media(max-width:480px){.tab{font-size:12px;padding:8px 4px;}.day-nm{display:none;}.stat-date{font-size:15px;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="h-left">
+    <div class="h-paw">🐾</div>
+    <div>
+      <div class="h-title">Turnos Familia</div>
+      <div class="h-sub">Fufi & Auto · ciclo infinito</div>
+    </div>
+  </div>
+  <div class="h-date" id="today-chip"></div>
+</header>
+<main>
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('resumen')">Resumen</button>
+    <button class="tab" onclick="showTab('fufi')">Comida 🍖</button>
+    <button class="tab" onclick="showTab('pelo')">Peluquería ✂️</button>
+    <button class="tab" onclick="showTab('auto')">Auto 🚗</button>
+    <button class="tab" onclick="showTab('proximos')">Próximos</button>
+  </div>
+
+  <div id="sec-resumen" class="section active">
+    <div class="grid-2">
+      <div class="stat-card">
+        <div class="stat-label">🍖 Comida Fufi</div>
+        <div class="stat-date" id="st-comida-date">–</div>
+        <div id="st-comida-who"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">✂️ Peluquería</div>
+        <div class="stat-date" id="st-pelo-date">–</div>
+        <div id="st-pelo-who"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-label">Auto — semana actual</div>
+      <div class="week-grid" id="week-mini"></div>
+      <div class="legend-row" id="legend-mini"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Carga equitativa — Fufi</div>
+      <div id="equity-bars"></div>
+    </div>
+  </div>
+
+  <div id="sec-fufi" class="section">
+    <div class="sec-title">Turnos de Fufi</div>
+    <div class="accent-bar"></div>
+    <div class="card">
+      <div class="card-label">Comida mensual · Jose → Ignacia → Rodrigo → ...</div>
+      <div id="comida-list"></div>
+    </div>
+  </div>
+
+  <div id="sec-pelo" class="section">
+    <div class="sec-title">Turnos de Peluquería</div>
+    <div class="accent-bar"></div>
+    <div class="card">
+      <div class="card-label">Cada 2 semanas · Jose → Ignacia → Rodrigo → ...</div>
+      <div id="pelo-list"></div>
+    </div>
+  </div>
+
+  <div id="sec-auto" class="section">
+    <div class="sec-title">Turnos del auto</div>
+    <div class="accent-bar"></div>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="changeWeek(-1)">← Ant.</button>
+      <span class="nav-label" id="week-range-label"></span>
+      <button class="nav-btn" onclick="changeWeek(1)">Sig. →</button>
+    </div>
+    <div class="card">
+      <div class="week-grid" id="week-grid"></div>
+      <div class="legend-row" id="legend-auto"></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Fines de semana · Tere → Rodrigo → Ignacia → Jose → ...</div>
+      <div id="fds-legend"></div>
+    </div>
+  </div>
+
+  <div id="sec-proximos" class="section">
+    <div class="sec-title">Próximos eventos</div>
+    <div class="accent-bar"></div>
+    <div class="card" id="proximos-list"></div>
+  </div>
+</main>
+
+<script>
+// ── Personas ──────────────────────────────────────────────
+const FUFI_PEOPLE = ['Jose','Ignacia','Rodrigo'];
+const FDS_ORDER   = ['Tere','Rodrigo','Ignacia','Jose'];
+
+// ── Estilos por persona ───────────────────────────────────
+const BC = {Jose:'b-jose',Ignacia:'b-ignacia',Rodrigo:'b-rodrigo',Tere:'b-tere'};
+const PC = {Jose:'c-jose',Ignacia:'c-ignacia',Rodrigo:'c-rodrigo',Tere:'c-tere'};
+const TC = {Jose:'t-jose',Ignacia:'t-ignacia',Rodrigo:'t-rodrigo',Tere:'t-tere'};
+const DC = {Jose:'d-jose',Ignacia:'d-ignacia',Rodrigo:'d-rodrigo',Tere:'d-tere'};
+const SH = {Jose:'Jos',Ignacia:'Ign',Rodrigo:'Rod',Tere:'Tere'};
+const EQ = {Jose:'#4F8EF7',Ignacia:'#F76FA8',Rodrigo:'#4FD9A0'};
+
+// ── Fechas base ───────────────────────────────────────────
+// today: medianoche local, sin componente horario
+function makeDay(y, m, d) { return new Date(y, m, d); }
+const _n = new Date();
+const TODAY = makeDay(_n.getFullYear(), _n.getMonth(), _n.getDate());
+const START_FUFI = makeDay(2026, 4, 19);   // 19 mayo 2025 — primer turno Fufi
+const START_AUTO = makeDay(2026, 4, 19);   // 19 mayo 2025 — referencia auto
+
+// ── Utilidades ────────────────────────────────────────────
+function addDays(d, n) { return makeDay(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function ts(d)         { return makeDay(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+function sameDay(a, b) { return ts(a) === ts(b); }
+function onOrAfter(a, b){ return ts(a) >= ts(b); }
+function getMonday(d)  { const dow = d.getDay(); return addDays(d, dow === 0 ? -6 : 1 - dow); }
+function fmtS(d)       { return d.toLocaleDateString('es-CL',{day:'numeric',month:'short'}); }
+function fmtL(d)       { return d.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}); }
+function badge(p)      { return `<span class="badge ${BC[p]}"><span class="dot ${DC[p]}"></span>${p}</span>`; }
+
+// ── Turnos Fufi ───────────────────────────────────────────
+function getFufiTurns(interval, count, personOffset) {
+  const off = personOffset || 0;
+  return Array.from({length: count}, (_, i) => ({
+    date:   addDays(START_FUFI, i * interval),
+    person: FUFI_PEOPLE[(i + off) % 3]
+  }));
+}
+
+// ── Auto ──────────────────────────────────────────────────
+const FDS_REF = getMonday(START_AUTO);
+function getFds(monday) {
+  const weeks = Math.round((ts(monday) - ts(FDS_REF)) / (7 * 86400000));
+  return FDS_ORDER[((weeks % 4) + 4) % 4];
+}
+function getAuto(date) {
+  const dow = date.getDay();
+  if (dow === 1) return 'Ignacia';
+  if (dow === 2) return 'Rodrigo';
+  if (dow === 3) return 'Jose';
+  if (dow === 4) return 'Tere';
+  return getFds(getMonday(date));
+}
+
+// ── Semana ────────────────────────────────────────────────
+let weekOffset = 0;
+const DOWS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+function buildWeekGrid(offset, gridId, legendId) {
+  const mon = addDays(getMonday(TODAY), offset * 7);
+  const sun = addDays(mon, 6);
+  const lbl = document.getElementById('week-range-label');
+  if (lbl) lbl.textContent = fmtS(mon) + ' – ' + fmtS(sun);
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  const seen = new Set();
+  for (let i = 0; i < 7; i++) {
+    const day = addDays(mon, i);
+    const who = getAuto(day);
+    const isT = sameDay(day, TODAY);
+    const dow = day.getDay();
+    const cell = document.createElement('div');
+    cell.className = 'day-cell' + (isT ? ' today' : '');
+    cell.innerHTML = `<div class="day-dow">${DOWS[dow]}</div><div class="day-num">${day.getDate()}</div><span class="day-pip ${PC[who]}"></span><div class="day-nm ${TC[who]}">${SH[who]}</div>`;
+    grid.appendChild(cell);
+    seen.add(who);
+  }
+  if (legendId) {
+    const leg = document.getElementById(legendId);
+    leg.innerHTML = [...seen].map(w => `<span class="legend-item"><span class="dot ${DC[w]}"></span>${w}</span>`).join('');
+  }
+}
+
+// ── FDS legend ────────────────────────────────────────────
+function renderFdsLegend() {
+  const el = document.getElementById('fds-legend');
+  const baseMon = getMonday(TODAY);
+  let html = '', count = 0;
+  for (let i = -1; i < 14; i++) {
+    const mon = addDays(baseMon, i * 7);
+    const sun = addDays(mon, 6);
+    if (ts(sun) < ts(TODAY)) continue;
+    const who = getFds(mon);
+    const fri = addDays(mon, 4);
+    const isCur = ts(mon) <= ts(TODAY) && ts(TODAY) <= ts(sun);
+    html += `<div class="row"><span class="row-date">${fmtS(fri)} – ${fmtS(sun)}</span><div class="row-right">${isCur ? '<span class="chip-hoy">este fds</span>' : ''}${badge(who)}</div></div>`;
+    if (++count >= 7) break;
+  }
+  el.innerHTML = html;
+}
+
+// ── Chip helper ───────────────────────────────────────────
+function turnoChip(date) {
+  if (sameDay(date, TODAY)) return '<span class="chip-hoy">hoy</span>';
+  return '<span class="chip-prox">próximo</span>';
+}
+
+// ── Fufi lists ────────────────────────────────────────────
+function renderFufiLists() {
+  const c = getFufiTurns(30, 12);
+  const p = getFufiTurns(14, 18, 1);
+  const nc = c.findIndex(t => onOrAfter(t.date, TODAY));
+  const np = p.findIndex(t => onOrAfter(t.date, TODAY));
+  document.getElementById('comida-list').innerHTML = c.map((t, i) =>
+    `<div class="row"><span class="row-date">${fmtS(t.date)}</span><div class="row-right">${i === nc ? turnoChip(t.date) : ''}${badge(t.person)}</div></div>`
+  ).join('');
+  document.getElementById('pelo-list').innerHTML = p.map((t, i) =>
+    `<div class="row"><span class="row-date">${fmtS(t.date)}</span><div class="row-right">${i === np ? turnoChip(t.date) : ''}${badge(t.person)}</div></div>`
+  ).join('');
+}
+
+// ── Resumen ───────────────────────────────────────────────
+function renderEquity() {
+  const c = getFufiTurns(30, 12), p = getFufiTurns(14, 18);
+  const cnt = {}; FUFI_PEOPLE.forEach(x => cnt[x] = {c:0,p:0});
+  c.forEach(t => cnt[t.person].c++); p.forEach(t => cnt[t.person].p++);
+  const maxC = Math.max(...FUFI_PEOPLE.map(x => cnt[x].c)) || 1;
+  document.getElementById('equity-bars').innerHTML = FUFI_PEOPLE.map(person =>
+    `<div class="eq-row"><div class="eq-top">${badge(person)}<span class="eq-counts">Comida: ${cnt[person].c}x · Pelo: ${cnt[person].p}x</span></div><div class="eq-track"><div class="eq-fill" style="width:${Math.round(cnt[person].c/maxC*100)}%;background:${EQ[person]};"></div></div></div>`
+  ).join('');
+}
+
+function renderResumen() {
+  const c = getFufiTurns(30, 24), p = getFufiTurns(14, 36, 1);
+  const nc = c.find(t => onOrAfter(t.date, TODAY));
+  const np = p.find(t => onOrAfter(t.date, TODAY));
+  // Comida
+  const isHoyC = nc && sameDay(nc.date, TODAY);
+  document.getElementById('st-comida-date').textContent = nc ? (isHoyC ? 'Hoy · ' + fmtS(nc.date) : fmtS(nc.date)) : '–';
+  document.getElementById('st-comida-who').innerHTML   = nc ? badge(nc.person) : '';
+  // Peluquería
+  const isHoyP = np && sameDay(np.date, TODAY);
+  document.getElementById('st-pelo-date').textContent  = np ? (isHoyP ? 'Hoy · ' + fmtS(np.date) : fmtS(np.date)) : '–';
+  document.getElementById('st-pelo-who').innerHTML     = np ? badge(np.person) : '';
+  buildWeekGrid(0, 'week-mini', 'legend-mini');
+  renderEquity();
+}
+
+// ── Próximos ──────────────────────────────────────────────
+function renderProximos() {
+  const all = [];
+  getFufiTurns(30, 24).filter(t => onOrAfter(t.date, TODAY)).slice(0, 5).forEach(t => all.push({date:t.date, label:'🍖 Comida Fufi', person:t.person}));
+  getFufiTurns(14, 36, 1).filter(t => onOrAfter(t.date, TODAY)).slice(0, 6).forEach(t => all.push({date:t.date, label:'✂️ Peluquería Fufi', person:t.person}));
+  all.sort((a, b) => ts(a.date) - ts(b.date));
+  document.getElementById('proximos-list').innerHTML = all.slice(0, 10).map(ev => {
+    const isHoy = sameDay(ev.date, TODAY);
+    const isImm = !isHoy && (ts(ev.date) - ts(TODAY)) < 7 * 86400000;
+    return `<div class="prox-row"><div><div class="prox-label">${ev.label}</div><div class="prox-date">${fmtL(ev.date)}</div></div><div class="row-right">${isHoy ? '<span class="chip-hoy">hoy</span>' : isImm ? '<span class="chip-soon">pronto</span>' : ''}${badge(ev.person)}</div></div>`;
+  }).join('');
+}
+
+// ── Tab nav ───────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const tabs = ['resumen','fufi','pelo','auto','proximos'];
+  document.querySelectorAll('.tab')[tabs.indexOf(name)].classList.add('active');
+  document.getElementById('sec-' + name).classList.add('active');
+  if (name === 'auto') { buildWeekGrid(weekOffset, 'week-grid', 'legend-auto'); renderFdsLegend(); }
+}
+function changeWeek(dir) { weekOffset += dir; buildWeekGrid(weekOffset, 'week-grid', 'legend-auto'); }
+
+// ── Init ──────────────────────────────────────────────────
+document.getElementById('today-chip').textContent = TODAY.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'});
+renderResumen();
+renderFufiLists();
+renderProximos();
+buildWeekGrid(0, 'week-grid', 'legend-auto');
+renderFdsLegend();
+</script>
+</body>
+</html>
